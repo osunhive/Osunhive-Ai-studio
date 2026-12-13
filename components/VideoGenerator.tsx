@@ -29,7 +29,8 @@ const DEFAULT_PROMPTS = {
     "handle": "Thesheriftech",
     "avatar": "/assets/aistudio/Propic1791120371897_fdd088fa.jpg",
     "verified": true,
-    "content": "if AI is going to write all the code, should i learn programming or learn how to tell AI what to do?\\n\\ni don't know\\n\\ni really don't know 💀",
+    "content": "When you build an AI studio on osunhive.name.ng and it works instantly!",
+    "imageUrl": "https://i.redd.it/koob7s7wv07i1.gif",
     "replies": "65",
     "reposts": "5",
     "likes": "65",
@@ -209,7 +210,8 @@ const VideoGenerator: React.FC<Props> = ({ onKeyError }) => {
       handle: "Thesheriftech",
       avatar: "/assets/aistudio/Propic1791120371897_fdd088fa.jpg",
       verified: true,
-      content: "if AI is going to write all the code, should i learn programming or learn how to tell AI what to do?\n\ni don't know\n\ni really don't know 💀",
+      content: "When you build an AI studio on osunhive.name.ng and it works instantly!",
+      imageUrl: "https://i.redd.it/koob7s7wv07i1.gif",
       replies: "65",
       reposts: "5",
       likes: "65",
@@ -329,7 +331,14 @@ const VideoGenerator: React.FC<Props> = ({ onKeyError }) => {
       const res = await fetch('https://meme-api.com/gimme');
       const data = await res.json();
       if (data && data.url) {
-        setPrompt(`[Meme Template: ${data.title}] \nImage Source: ${data.url}\nCaption idea: When you build an AI studio on osunhive.name.ng and it works instantly!`);
+        const newItems = [...twitterItems];
+        newItems[activeTwitterIndex] = {
+          ...newItems[activeTwitterIndex],
+          content: `When you build an AI studio on osunhive.name.ng and it works instantly! 🚀\n\n(${data.title})`,
+          imageUrl: data.url
+        };
+        setTwitterItems(newItems);
+        setPrompt(JSON.stringify(newItems, null, 2));
       }
       setStatus({ isGenerating: false, message: "", progress: 100 });
     } catch (err) {
@@ -347,7 +356,14 @@ const VideoGenerator: React.FC<Props> = ({ onKeyError }) => {
       const data = await res.json();
       const jokeText = data.type === 'single' ? data.joke : `${data.setup}\n\n${data.delivery}`;
       if (jokeText) {
-        setPrompt(`[Joke of the Day]\n${jokeText}\n\nPowered by osunhive.name.ng`);
+        const newItems = [...twitterItems];
+        newItems[activeTwitterIndex] = {
+          ...newItems[activeTwitterIndex],
+          content: `[Joke of the Day]\n${jokeText}\n\nPowered by osunhive.name.ng`,
+          imageUrl: undefined
+        };
+        setTwitterItems(newItems);
+        setPrompt(JSON.stringify(newItems, null, 2));
       }
       setStatus({ isGenerating: false, message: "", progress: 100 });
     } catch (err) {
@@ -925,7 +941,7 @@ const VideoGenerator: React.FC<Props> = ({ onKeyError }) => {
                  </div>
                </div>
 
-               {/* Twitter Card Render with real verification badge & profiles */}
+               {/* Twitter Card Render with real verification badge, profiles, and integrated image/meme */}
                {twitterItems[activeTwitterIndex] && (
                  <div ref={tweetCardRef} className="bg-[#000000] border border-white/15 rounded-2xl p-6 shadow-2xl text-white font-sans relative max-w-xl mx-auto">
                    {/* Top Header */}
@@ -953,9 +969,22 @@ const VideoGenerator: React.FC<Props> = ({ onKeyError }) => {
                    </div>
 
                    {/* Tweet Body Content */}
-                   <div className="text-[15px] leading-relaxed text-slate-100 whitespace-pre-wrap mb-6 font-sans">
+                   <div className="text-[15px] leading-relaxed text-slate-100 whitespace-pre-wrap mb-4 font-sans">
                      {twitterItems[activeTwitterIndex].content}
                    </div>
+
+                   {/* Attached Image / Meme GIF Integration */}
+                   {twitterItems[activeTwitterIndex].imageUrl && (
+                     <div className="mb-4 rounded-2xl overflow-hidden border border-white/10 max-h-80 bg-slate-900">
+                       <img 
+                         src={twitterItems[activeTwitterIndex].imageUrl} 
+                         alt="Tweet attachment" 
+                         className="w-full h-full object-cover"
+                         crossOrigin="anonymous"
+                         referrerPolicy="no-referrer"
+                       />
+                     </div>
+                   )}
 
                    {/* Engagement Metrics Footer */}
                    <div className="flex items-center justify-between text-slate-500 text-xs pt-3 border-t border-white/10">
