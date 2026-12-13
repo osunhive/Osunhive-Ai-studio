@@ -4,7 +4,7 @@ export type Resolution = "720p" | "1080p";
 export type ImageSize = "1K" | "2K" | "4K";
 
 export type VeoModelName = 'veo-3.1-fast-generate-preview' | 'veo-3.1-generate-preview';
-export type TaskMode = 'VIDEO' | 'IMAGE' | 'TEXT' | 'CODE' | 'SPEECH' | 'LIVE';
+export type TaskMode = 'VIDEO' | 'IMAGE' | 'TEXT' | 'CODE' | 'SPEECH' | 'LIVE' | 'TWITTER';
 
 export interface GenerationStatus {
   isGenerating: boolean;

@@ -1,13 +1,5 @@
 import React from "react";
 
-const OsunhiveLogo = () => (
-  <svg width="70" height="70" viewBox="0 0 100 100" fill="none">
-    <path d="M50 5L90 27.5V72.5L50 95L10 72.5V27.5L50 5Z" fill="#F97316"/>
-    <path d="M50 35L70 50L50 65L30 50L50 35Z" fill="white"/>
-    <path d="M50 50L70 65L50 80L30 65L50 50Z" fill="white" fillOpacity="0.8"/>
-  </svg>
-);
-
 interface Props {
   onSelected: () => void;
 }
@@ -15,46 +7,73 @@ interface Props {
 const KeySelection: React.FC<Props> = ({ onSelected }) => {
 
   const openWebsite = () => {
-    window.open("https://www.osunhive.name.ng","_blank");
+    window.open("https://osunhive.name.ng","_blank");
+  };
+
+  const handleStart = async () => {
+    try {
+      if (window.aistudio && typeof window.aistudio.openSelectKey === 'function') {
+        await window.aistudio.openSelectKey();
+      }
+    } catch (e) {
+      console.error("Error opening API key selection:", e);
+    }
+    onSelected();
   };
 
   return (
-    <div className="min-h-screen bg-gray-950 flex items-center justify-center p-6 text-white">
+    <div className="min-h-screen bg-slate-950 flex items-center justify-center p-6 text-white">
 
-      <div className="max-w-xl w-full bg-gray-900 rounded-3xl p-10 shadow-2xl border border-orange-500/20 text-center">
+      <div className="max-w-xl w-full bg-slate-900 rounded-3xl p-10 shadow-2xl border border-orange-500/20 text-center backdrop-blur-xl relative overflow-hidden">
+
+        {/* Glow Background Accent */}
+        <div className="absolute -top-24 -right-24 w-48 h-48 bg-orange-600/10 rounded-full blur-3xl pointer-events-none"></div>
 
         {/* Logo */}
         <div className="flex justify-center mb-6">
-          <OsunhiveLogo/>
+          <div className="relative flex items-center gap-3">
+            <img 
+              src="/assets/aistudio/Propic1791120371897_fdd088fa.jpg" 
+              alt="Sherif Oyinlola Olajide" 
+              className="w-16 h-16 rounded-2xl shadow-xl object-cover border border-orange-500/40"
+              referrerPolicy="no-referrer"
+            />
+            <img 
+              src="/assets/aistudio/android-chrome-512x512_3daa8bc1.png" 
+              alt="The Osunhive Technology" 
+              className="w-16 h-16 rounded-2xl shadow-xl object-cover border border-orange-500/40"
+              referrerPolicy="no-referrer"
+            />
+          </div>
         </div>
 
         {/* Title */}
-        <h1 className="text-4xl font-bold mb-4">
-          Osunhive AI
+        <h1 className="text-3xl font-bold mb-1 font-display">
+          Osunhive AI Studio
         </h1>
+        <p className="text-xs font-mono text-orange-400 mb-4">osunhive.name.ng</p>
 
         {/* Subtitle */}
-        <p className="text-gray-400 mb-8 text-sm leading-relaxed">
-          AI Creative Studio built for modern creators.  
-          Generate viral content ideas, scripts and automation tools
-          for YouTube, TikTok and Facebook.
+        <p className="text-slate-400 mb-8 text-sm leading-relaxed">
+          Created by <strong className="text-white">Sherif Oyinlola Olajide (@Thesheriftech)</strong> for <strong className="text-white">The Osunhive Technology (@TheOsunhiveTech)</strong>.  
+          Advanced multimodal AI suite for Veo videos, speech, whiteboard animations, and viral X/Twitter post cards with meme & joke APIs.
         </p>
 
         {/* CTA Buttons */}
         <div className="space-y-4">
 
           <button
-            onClick={onSelected}
-            className="w-full py-4 bg-orange-600 hover:bg-orange-500 transition rounded-xl font-bold uppercase text-sm tracking-widest shadow-lg"
+            onClick={handleStart}
+            className="w-full py-4 bg-orange-600 hover:bg-orange-500 transition rounded-xl font-bold uppercase text-xs tracking-widest shadow-lg shadow-orange-600/30 flex items-center justify-center gap-2"
           >
-            Start Using Osunhive
+            Start Using osunhive.name.ng
           </button>
 
           <button
             onClick={openWebsite}
-            className="w-full py-4 bg-white/10 hover:bg-white/20 transition rounded-xl font-bold uppercase text-sm tracking-widest"
+            className="w-full py-4 bg-white/10 hover:bg-white/20 transition rounded-xl font-bold uppercase text-xs tracking-widest"
           >
-            Visit Official Website
+            Visit Official Website (osunhive.name.ng)
           </button>
 
         </div>
@@ -62,25 +81,25 @@ const KeySelection: React.FC<Props> = ({ onSelected }) => {
         {/* Features */}
         <div className="mt-10 text-left">
 
-          <h2 className="text-lg font-semibold mb-4 text-white">
-            What Osunhive Can Do
+          <h2 className="text-sm font-bold mb-3 text-white uppercase tracking-wider font-mono">
+            Platform Capabilities
           </h2>
 
-          <ul className="space-y-2 text-gray-400 text-sm list-disc list-inside">
-            <li>Create TikTok viral content ideas</li>
-            <li>Generate YouTube video scripts</li>
-            <li>Automate Facebook post creation</li>
-            <li>Build AI powered creative projects</li>
-            <li>Boost productivity for content creators</li>
+          <ul className="space-y-2 text-slate-400 text-xs list-disc list-inside">
+            <li>Veo cinematic video & whiteboard/blackboard animation generator</li>
+            <li>Multi-speaker voiceover studio with emotions & VTT subtitles</li>
+            <li>Meme & Joke Public API integration (no key required)</li>
+            <li>Twitter / X card template with real verification badge & bulk JSON API</li>
+            <li>Optimized for Google Search Engine Optimisation (SEO)</li>
           </ul>
 
         </div>
 
         {/* Social Media */}
-        <div className="mt-10 border-t border-gray-800 pt-6">
+        <div className="mt-10 border-t border-slate-800 pt-6">
 
-          <p className="text-xs text-gray-500 mb-4 uppercase tracking-widest">
-            Join The Community
+          <p className="text-xs text-slate-500 mb-4 uppercase tracking-widest font-mono">
+            Connect With Us
           </p>
 
           <div className="grid grid-cols-2 gap-3">
@@ -89,7 +108,7 @@ const KeySelection: React.FC<Props> = ({ onSelected }) => {
               href="https://www.facebook.com/osunhive.name.ng"
               target="_blank"
               rel="noreferrer"
-              className="bg-gray-800 hover:bg-gray-700 rounded-lg py-3 text-blue-400 font-bold text-sm text-center"
+              className="bg-slate-800 hover:bg-slate-700 rounded-lg py-3 text-blue-400 font-bold text-xs text-center transition-colors"
             >
               Facebook
             </a>
@@ -98,7 +117,7 @@ const KeySelection: React.FC<Props> = ({ onSelected }) => {
               href="https://t.me/Osunhive"
               target="_blank"
               rel="noreferrer"
-              className="bg-gray-800 hover:bg-gray-700 rounded-lg py-3 text-cyan-400 font-bold text-sm text-center"
+              className="bg-slate-800 hover:bg-slate-700 rounded-lg py-3 text-cyan-400 font-bold text-xs text-center transition-colors"
             >
               Telegram
             </a>
@@ -107,7 +126,7 @@ const KeySelection: React.FC<Props> = ({ onSelected }) => {
               href="https://youtube.com/@osunhive_official"
               target="_blank"
               rel="noreferrer"
-              className="bg-gray-800 hover:bg-gray-700 rounded-lg py-3 text-red-500 font-bold text-sm text-center"
+              className="bg-slate-800 hover:bg-slate-700 rounded-lg py-3 text-red-400 font-bold text-xs text-center transition-colors"
             >
               YouTube
             </a>
@@ -116,7 +135,7 @@ const KeySelection: React.FC<Props> = ({ onSelected }) => {
               href="https://wa.me/2349076129380"
               target="_blank"
               rel="noreferrer"
-              className="bg-gray-800 hover:bg-gray-700 rounded-lg py-3 text-green-500 font-bold text-sm text-center"
+              className="bg-slate-800 hover:bg-slate-700 rounded-lg py-3 text-emerald-400 font-bold text-xs text-center transition-colors"
             >
               WhatsApp
             </a>
@@ -126,8 +145,8 @@ const KeySelection: React.FC<Props> = ({ onSelected }) => {
         </div>
 
         {/* Footer */}
-        <div className="mt-10 text-xs text-gray-600 uppercase tracking-widest">
-          Developed by <span className="text-white">Olajide Sherif Oyinlola</span>
+        <div className="mt-10 text-[11px] text-slate-500 uppercase tracking-widest font-mono">
+          Sherif Oyinlola Olajide (@Thesheriftech) · The Osunhive Technology (@TheOsunhiveTech)
         </div>
 
       </div>
