@@ -10,7 +10,10 @@ const OsunhiveLogo = () => (
     <img 
       src="/assets/aistudio/android-chrome-512x512_3daa8bc1.png" 
       alt="Osunhive Logo" 
-      className="w-10 h-10 rounded-xl object-cover border border-orange-500/30 shadow-lg shadow-orange-600/20"
+      className="w-10 h-10 rounded-xl object-cover border border-orange-500/30 shadow-lg shadow-orange-600/25 bg-slate-900"
+      onError={(e) => {
+        (e.target as HTMLElement).style.display = 'none';
+      }}
       referrerPolicy="no-referrer"
     />
   </div>
@@ -30,7 +33,7 @@ const DEFAULT_PROMPTS = {
     "avatar": "/assets/aistudio/Propic1791120371897_fdd088fa.jpg",
     "verified": true,
     "content": "When you build an AI studio on osunhive.name.ng and it works instantly!",
-    "imageUrl": "https://i.redd.it/koob7s7wv07i1.gif",
+    "imageUrl": "/assets/aistudio/X_1797012787507_4f26a3b9.png",
     "replies": "65",
     "reposts": "5",
     "likes": "65",
@@ -211,7 +214,7 @@ const VideoGenerator: React.FC<Props> = ({ onKeyError }) => {
       avatar: "/assets/aistudio/Propic1791120371897_fdd088fa.jpg",
       verified: true,
       content: "When you build an AI studio on osunhive.name.ng and it works instantly!",
-      imageUrl: "https://i.redd.it/koob7s7wv07i1.gif",
+      imageUrl: "/assets/aistudio/X_1797012787507_4f26a3b9.png",
       replies: "65",
       reposts: "5",
       likes: "65",
@@ -373,13 +376,87 @@ const VideoGenerator: React.FC<Props> = ({ onKeyError }) => {
     }
   };
 
+  // Public Dog Fact API integration without key
+  const fetchRandomDogFact = async () => {
+    try {
+      setStatus({ isGenerating: true, message: "Fetching dog fact from public API...", progress: 50 });
+      const res = await fetch('https://dogapi.dog/api/v2/facts');
+      const data = await res.json();
+      const fact = data?.data?.[0]?.attributes?.body;
+      if (fact) {
+        const newItems = [...twitterItems];
+        newItems[activeTwitterIndex] = {
+          ...newItems[activeTwitterIndex],
+          content: `🐾 [Dog Fact]\n\n"${fact}"\n\nShared via osunhive.name.ng`,
+          imageUrl: undefined
+        };
+        setTwitterItems(newItems);
+        setPrompt(JSON.stringify(newItems, null, 2));
+      }
+      setStatus({ isGenerating: false, message: "", progress: 100 });
+    } catch (err) {
+      console.error(err);
+      setStatus({ isGenerating: false, message: "", progress: 0 });
+      alert("Failed to fetch dog fact from public API.");
+    }
+  };
+
+  // Public Cat Fact API integration without key
+  const fetchRandomCatFact = async () => {
+    try {
+      setStatus({ isGenerating: true, message: "Fetching cat fact from public API...", progress: 50 });
+      const res = await fetch('https://catfact.ninja/fact');
+      const data = await res.json();
+      if (data && data.fact) {
+        const newItems = [...twitterItems];
+        newItems[activeTwitterIndex] = {
+          ...newItems[activeTwitterIndex],
+          content: `🐱 [Cat Fact]\n\n"${data.fact}"\n\nGenerated on osunhive.name.ng`,
+          imageUrl: undefined
+        };
+        setTwitterItems(newItems);
+        setPrompt(JSON.stringify(newItems, null, 2));
+      }
+      setStatus({ isGenerating: false, message: "", progress: 100 });
+    } catch (err) {
+      console.error(err);
+      setStatus({ isGenerating: false, message: "", progress: 0 });
+      alert("Failed to fetch cat fact from public API.");
+    }
+  };
+
+  // Public Advice API integration without key
+  const fetchRandomAdvice = async () => {
+    try {
+      setStatus({ isGenerating: true, message: "Fetching advice from public API...", progress: 50 });
+      const res = await fetch('https://api.adviceslip.com/advice');
+      const data = await res.json();
+      if (data && data.slip && data.slip.advice) {
+        const newItems = [...twitterItems];
+        newItems[activeTwitterIndex] = {
+          ...newItems[activeTwitterIndex],
+          content: `💡 [Daily Wisdom]\n\n"${data.slip.advice}"\n\n@TheOsunhiveTech on osunhive.name.ng`,
+          imageUrl: undefined
+        };
+        setTwitterItems(newItems);
+        setPrompt(JSON.stringify(newItems, null, 2));
+      }
+      setStatus({ isGenerating: false, message: "", progress: 100 });
+    } catch (err) {
+      console.error(err);
+      setStatus({ isGenerating: false, message: "", progress: 0 });
+      alert("Failed to fetch advice from public API.");
+    }
+  };
+
   const downloadTweetImage = async () => {
     if (!tweetCardRef.current) return;
     try {
       const canvas = await html2canvas(tweetCardRef.current, {
         backgroundColor: '#000000',
         scale: 2,
-        useCORS: true
+        useCORS: true,
+        allowTaint: true
       });
       const dataUrl = canvas.toDataURL('image/png');
       const a = document.createElement('a');
@@ -877,14 +954,26 @@ const VideoGenerator: React.FC<Props> = ({ onKeyError }) => {
                   <button onClick={fetchRandomJoke} className="py-2 bg-blue-600 hover:bg-blue-500 rounded-lg text-xs font-bold text-white transition-all flex items-center justify-center gap-1.5 shadow">
                     <i className="fas fa-masks-theater"></i> Fetch Joke API
                   </button>
+                  <button onClick={fetchRandomDogFact} className="py-2 bg-emerald-600 hover:bg-emerald-500 rounded-lg text-xs font-bold text-white transition-all flex items-center justify-center gap-1.5 shadow">
+                    <i className="fas fa-dog"></i> Fetch Dog Fact
+                  </button>
+                  <button onClick={fetchRandomCatFact} className="py-2 bg-purple-600 hover:bg-purple-500 rounded-lg text-xs font-bold text-white transition-all flex items-center justify-center gap-1.5 shadow">
+                    <i className="fas fa-cat"></i> Fetch Cat Fact
+                  </button>
+                  <button onClick={fetchRandomAdvice} className="col-span-2 py-2 bg-amber-600 hover:bg-amber-500 rounded-lg text-xs font-bold text-white transition-all flex items-center justify-center gap-1.5 shadow">
+                    <i className="fas fa-lightbulb"></i> Fetch Daily Advice API
+                  </button>
                 </div>
 
                 {showApiDocs && (
                   <div className="bg-slate-950 p-3 rounded-lg text-[10px] font-mono text-slate-300 space-y-2 border border-white/5">
-                    <p className="font-bold text-orange-400">Public Bulk Creation API Endpoint:</p>
+                    <p className="font-bold text-orange-400">Public Bulk Creation & Content APIs (No Key Required):</p>
                     <p className="text-slate-400">POST https://osunhive.name.ng/api/v1/tweets/bulk</p>
-                    <p className="text-slate-400">Meme API (No key): https://meme-api.com/gimme</p>
-                    <p className="text-slate-400">Joke API (No key): https://v2.jokeapi.dev/joke/Any</p>
+                    <p className="text-slate-400">Meme API: https://meme-api.com/gimme</p>
+                    <p className="text-slate-400">Joke API: https://v2.jokeapi.dev/joke/Any</p>
+                    <p className="text-slate-400">Dog Fact API: https://dogapi.dog/api/v2/facts</p>
+                    <p className="text-slate-400">Cat Fact API: https://catfact.ninja/fact</p>
+                    <p className="text-slate-400">Advice Slip API: https://api.adviceslip.com/advice</p>
                   </div>
                 )}
               </div>
@@ -911,7 +1000,7 @@ const VideoGenerator: React.FC<Props> = ({ onKeyError }) => {
 
           <button onClick={generateContent} disabled={status.isGenerating}
             className={`w-full py-4 rounded-2xl font-bold transition-all shadow-xl text-sm uppercase tracking-wider ${
-              status.isGenerating ? 'bg-slate-800 text-slate-500 cursor-not-allowed' : 'bg-orange-600 hover:bg-orange-500 text-white shadow-orange-600/30'
+              status.isGenerating ? 'bg-gray-800 text-slate-500 cursor-not-allowed' : 'bg-orange-600 hover:bg-orange-500 text-white shadow-orange-600/30'
             }`}>
             {status.isGenerating ? <i className="fas fa-spinner fa-spin mr-2"></i> : <i className="fas fa-sparkles mr-2"></i>}
             {status.isGenerating ? status.message : taskMode === 'TWITTER' ? 'Render Bulk Twitter Cards' : `Generate ${taskMode}`}
@@ -941,7 +1030,7 @@ const VideoGenerator: React.FC<Props> = ({ onKeyError }) => {
                  </div>
                </div>
 
-               {/* Twitter Card Render with real verification badge, profiles, and integrated image/meme */}
+               {/* Twitter Card Render with fallback avatar and robust image handling */}
                {twitterItems[activeTwitterIndex] && (
                  <div ref={tweetCardRef} className="bg-[#000000] border border-white/15 rounded-2xl p-6 shadow-2xl text-white font-sans relative max-w-xl mx-auto">
                    {/* Top Header */}
@@ -950,7 +1039,11 @@ const VideoGenerator: React.FC<Props> = ({ onKeyError }) => {
                        <img 
                          src={twitterItems[activeTwitterIndex].avatar || "/assets/aistudio/Propic1791120371897_fdd088fa.jpg"} 
                          alt="Avatar" 
-                         className="w-12 h-12 rounded-full object-cover border border-white/10 shadow"
+                         className="w-12 h-12 rounded-full object-cover border border-white/10 shadow bg-slate-900"
+                         onError={(e) => {
+                           (e.target as HTMLImageElement).src = "/assets/aistudio/android-chrome-512x512_3daa8bc1.png";
+                         }}
+                         crossOrigin="anonymous"
                          referrerPolicy="no-referrer"
                        />
                        <div>
@@ -973,13 +1066,16 @@ const VideoGenerator: React.FC<Props> = ({ onKeyError }) => {
                      {twitterItems[activeTwitterIndex].content}
                    </div>
 
-                   {/* Attached Image / Meme GIF Integration */}
+                   {/* Attached Image / Meme */}
                    {twitterItems[activeTwitterIndex].imageUrl && (
                      <div className="mb-4 rounded-2xl overflow-hidden border border-white/10 max-h-80 bg-slate-900">
                        <img 
                          src={twitterItems[activeTwitterIndex].imageUrl} 
                          alt="Tweet attachment" 
                          className="w-full h-full object-cover"
+                         onError={(e) => {
+                           (e.target as HTMLElement).style.display = 'none';
+                         }}
                          crossOrigin="anonymous"
                          referrerPolicy="no-referrer"
                        />
