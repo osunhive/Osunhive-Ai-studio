@@ -276,7 +276,7 @@ const VideoGenerator: React.FC<Props> = ({ onKeyError }) => {
             scriptProcessor.connect(inputCtx.destination);
           },
           onmessage: async (msg: LiveServerMessage) => {
-            const base64 = msg.serverContent?.modelTurn?.parts[0]?.inlineData?.data;
+            const base64 = msg.serverContent?.modelTurn?.parts?.[0]?.inlineData?.data;
             if (base64) {
               nextStartTimeRef.current = Math.max(nextStartTimeRef.current, outputCtx.currentTime);
               const buffer = await decodeAudioData(decode(base64), outputCtx, 24000, 1);
